@@ -66,7 +66,7 @@ A continuación os doy alguna indicación de código que os puede ayudar a la ho
 
 - Método `copyWith` en `student_entity`:
 
-Vamos a añadir un nuevo método en `student_entity` llamado copyWith que nos permitirá crear un nuevo objeto de tipo `Student` cuando lo necesitemos que será una copia cambiando únicamente los miembros que queramos.
+Vamos a añadir un nuevo método en `student_entity` llamado `copyWith` que nos permitirá crear un nuevo objeto de tipo `Student` cuando lo necesitemos que será una copia cambiando únicamente los miembros que queramos.
 
 En `student_entity` añadimos:
 
@@ -118,11 +118,11 @@ La idea es que cuando elijamos para editar nuestro estudiante, aparezca una imag
 
 ![Editar1](./images/imagen08.png)
 
-Vamos a ver los pasos para poder realizar esta ampliación.
+Vamos a ver los **pasos** para poder realizar esta ampliación.
 
 En primer lugar os recomiendo que "desinstaléis" la app que hemos hecho en el apartado anterior, ya que nuestra tabla de estudiantes va a cambiar al tener un campo más. Al desinstalar empezamos con una BD nueva y nos evitamos el problema de tener que migrar.
 
-1. Añadir el nuevo campo a la entidad.
+### Añadir el nuevo campo a la entidad.
 
 En la clase Student añadimos el nuevo campo donde guardaremos la url de la imagen:
 
@@ -141,7 +141,7 @@ En la clase Student añadimos el nuevo campo donde guardaremos la url de la imag
 
 Es posible que necesitemos cambiar también el `copyWith`.
 
-2. Volvemos a generar el archivo floor `app_database.g.dart`.
+### Volvemos a generar el archivo floor `app_database.g.dart`.
 
 Lo hacemos volviendo a ejecutar en el terminal:
 
@@ -155,7 +155,7 @@ o bien regenerando:
 dart run build_runner watch
 ```
 
-3. Modificación de la interfaz (pantalla edición estudiante)
+### Modificación de la interfaz (pantalla edición estudiante)
 
 **El alumno debe modificar** la pantalla donde tenemos el formulario de edición de datos para que tenga una apariencia similar a la siguiente:
 
@@ -167,9 +167,13 @@ También podéis utilizar para la imagen un `CircleAvatar`.
 
 Además nuestro formulario tendrá un `TextField` (o `TextFormField`) en el que aparecerá, si lo tiene, la dirección url de la imagen, y que después podremos rellenar "a mano" con la url que elijamos.
 
-4. Abrir el navegador para elegir la imagen.
+### Abrir el navegador para elegir la imagen.
 
-Para poder abrir el navegador instalaremos el paquete url_launcher:
+A la hora de elegir la url para la imagen, tenéis dos opciones: abrir como usuario el navegador en otra pantalla en el dispositivo en el que ejecutéis la app, o bien abrir ese mismo navegador desde nuestro código.
+
+Una vez elegida la imagen, copiaremos como usuario (copy-paste) su url y la pegaremos en el TextField de nuestra app.
+
+Para poder **abrir el navegador desde nuestra aplicación** instalaremos el paquete `url_launcher`:
 
 ```
 flutter pub get url_launcher
@@ -195,13 +199,13 @@ En ese momento aparecerá la imagen en el Container de la pantalla y cuando guar
 
 ## Posibles mejoras
 
-- si le damos a cancelar y ha habido cambios preguntar si se quieren guardar esos cambios o permanecer en la página.
-
 ### Imagen en la lista
 
 Una mejora que podemos implementar fácilmente es mostrar en nuestra lista de estudiantes la imagen perteneciente a cada uno de ellos:
 
 ![Lista con imágenes](./images/imagen10.png)
+
+<br>
 
 ### Eliminar estudiante desde edición
 
@@ -214,5 +218,15 @@ Podemos añadir un IconButton en la ventana de edición que nos permita borrar u
 Si el usuario pulsa Cancelar en la pantalla de Edición y ha habido cambios respecto al estudiante en la BD, le avisaremos y podrá volver a edición o bien descartar esos cambios.
 
 ![Descartar](./images/imagen12.png)
+
+<hr>
+
+## Entrega de la práctica
+
+Recordad hacer `flutter clean` para la entrega.
+
+![Rubrica](./images/imagen13.png)
+
+
 
 
